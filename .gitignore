@@ -1,0 +1,22 @@
+# Ignore everything
+/*
+
+# Allow YAML files (like pubspec.yaml, analysis_options.yaml, etc.)
+!*.yaml
+
+# Allow lib folder
+!/lib/
+!/lib/**
+
+# Allow assets folder
+!/assets/
+!/assets/**
+
+# Optional: If you use fonts/images in other folders, whitelist them too
+#!/fonts/
+#!/fonts/**
+#!/images/
+#!/images/**
+
+# Keep .gitignore itself
+!.gitignore
