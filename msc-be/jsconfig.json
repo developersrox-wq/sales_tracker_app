@@ -1,0 +1,14 @@
+
+{
+  "compilerOptions": {
+    "baseUrl": "./src",
+    "paths": {
+      "#db": ["./db/index.js"],
+      "#models": ["./db/mongodb/models/index.js"]
+    },
+    "module": "nodenext",
+    "moduleResolution": "NodeNext",
+    "allowImportingTsExtensions": true
+  },
+  "include": ["src"]
+}

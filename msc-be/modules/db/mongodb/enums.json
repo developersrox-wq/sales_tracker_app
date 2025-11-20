@@ -1,0 +1,23 @@
+{
+  "CONNECTION_RETRY_INTERVAL": 3000,
+  "DB": {
+    "MONGO_URI": "mongodb+srv://rojantako50:7Zz6sIBkRuq7j0AN@tako.4phtxda.mongodb.net/items?retryWrites=true&w=majority&appName=Tako",
+    "MONGO_MAX_POOL_SIZE": 10,
+    "CONNECTED": "MongoDB connected successfully → Ready to roll!",
+    "ALREADY_CONNECTED": "Already connected to MongoDB → Nothing to do here!",
+    "CONNECTING": "MongoDB connection is still in progress… please wait",
+    "CONNECTION_ERROR": "MongoDB connection error → Check your config!",
+    "CONNECTION_FAILED": "Failed to connect to MongoDB → Retrying shortly",
+    "RECONECTED_SUCCESSFUL": "MongoDB reconnected successfully → Back online!",
+    "RECONECTED_TRYING": "MongoDB disconnected → Attempting to reconnect….",
+    "CLOSED": "MongoDB connection closed → See you later! →"
+  },
+  "SERVER": {
+    "STARTED": "→ Server started successfully → Ready to accept requests!",
+    "ERROR": "→ Server encountered an error → Debug required!"
+  },
+  "USER": {
+    "CREATED": "→ User created successfully → Welcome aboard!",
+    "FETCH_FAILED": "→ Failed to fetch users → Something went wrong!"
+  }
+}
