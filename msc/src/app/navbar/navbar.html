@@ -1,0 +1,27 @@
+<div class="sidebar d-flex flex-column vh-100 border-end">
+  <div class="sidebar-logo text-center py-3 border-bottom">
+    <a routerLink="/">
+      <img src="logo.png" alt="Logo" class="sidebar-logo-img" />
+    </a>
+  </div>
+
+  <nav class="nav flex-column mt-3">
+    @for (item of items; track item) {
+      <a
+        class="nav-link d-flex align-items-center gap-2 px-3 sidebar-item"
+        [routerLink]="item.url"
+        [routerLinkActiveOptions]="{ exact: true }"
+        routerLinkActive="active"
+        #rla="routerLinkActive"
+      >
+        <i-lucide
+          size="22"
+          [strokeWidth]="rla.isActive ? 2.3 : 1.5"
+          class="sidebar-item-icon"
+          [name]="item.icon"
+        ></i-lucide>
+        <span class="sidebar-item-name">{{ item.name }}</span>
+      </a>
+    }
+  </nav>
+</div>

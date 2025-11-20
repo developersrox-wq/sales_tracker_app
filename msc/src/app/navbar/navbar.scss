@@ -1,0 +1,41 @@
+
+.sidebar {
+  background: white;
+  padding: 1rem 0.8rem;
+  position: fixed;
+  width: var(--navbar-width);
+
+img {
+    width: 150px;
+}
+
+.nav {
+  gap: 20px;
+}
+
+.nav-link {
+  color: #2f2f2f;
+  border-radius: 9px;
+  transition: background 0.2s !important;
+  font-size: 15px;
+  padding: 9px 0;
+  position: relative;
+
+  &:hover {
+    background-color: var(--blue-secondary);
+    border-color: var(--blue-secondary);
+    color: white;
+  }
+
+  &.active {
+    background-color: var(--bright-blue);
+    color: white;
+  }
+
+  .navbar-item-icon {
+    height: 22px;
+  }
+
+}
+
+}

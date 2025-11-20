@@ -1,0 +1,105 @@
+
+@if (error || loading) {
+  <div class="d-flex flex-column justify-content-center align-items-center text-center" 
+  style="height: 100vh;">
+
+  @if (loading) {
+    <div style="border-width: 5px; width: 4em; height: 4rem;" class="spinner-border text-primary mb-3" role="status"></div>
+  } @else if (error) {
+  <img src="/data-not-found.webp" 
+       alt="Error"
+       class="err-image">
+
+  <h4 class="mb-2">Something went wrong</h4>
+  <p class="text-muted mb-4">
+    Please try reloading the page.
+  </p>
+
+  <button class="btn btn-primary px-4 py-2" (click)="load()">
+    Reload
+  </button>
+  }
+  </div>
+}
+
+@else {
+
+@for (cat of categories; track cat?._id) {
+  <div class="category-section">
+
+    <div class="category-title">
+      {{getName(cat?.name)}}
+    </div>
+
+    <ol class="list-group list-group-flush">
+      @for (pro of cat?.products; track pro?.id) {
+        <li class="list-group-item">
+
+          @if (hasSubTypes(pro?.subTypes)) {
+            <div class="product">
+              <span>{{getName(pro?.name)}}</span>
+            </div>
+
+            <ul class="list-group list-group-flush sub-list">
+              @for (sub of pro?.subTypes; track sub.id) {
+                <li class="list-group-item border-0">
+                  <div class="subproduct w-100">
+                    <div class="d-flex align-items-center gap-2">
+                      <img
+                        [src]="getImage(sub?.image?.name)"
+                        [alt]="sub?.image?.name"
+                      >
+                      <span class="d-flex flex-column gap-1">
+                        <span class="name">{{getName(sub?.displayName)}}</span>
+                        <span class="price">Rs. {{sub?.price}}</span>
+                      </span>
+                    </div>
+
+                    <div class="action-buttons ms-auto">
+                      <button class="btn btn-sm btn-outline-primary d-flex align-items-center gap-1">
+                        <i-lucide name="pencil" size="16"></i-lucide>
+                        Edit
+                      </button>
+                      <button class="btn btn-sm btn-outline-danger d-flex align-items-center gap-1">
+                        <i-lucide name="trash-2" size="16"></i-lucide>
+                        Delete
+                      </button>
+                    </div>
+                  </div>
+                </li>
+              }
+            </ul>
+
+          } @else {
+            <div class="product w-100">
+              <div class="d-flex align-items-center gap-2">
+                <img
+                  [src]="getImage(pro?.image?.name)"
+                  [alt]="pro?.image?.name"
+                >
+                <span class="d-flex flex-column gap-1">
+                  <span class="name">{{getName(pro?.name)}}</span>
+                  <span class="price">Rs. {{pro?.price}}</span>
+                </span>
+              </div>
+
+              <div class="action-buttons ms-auto">
+                <button class="btn btn-sm btn-outline-primary d-flex align-items-center gap-1">
+                  <i-lucide name="pencil" size="16"></i-lucide>
+                  Edit
+                </button>
+                <button class="btn btn-sm btn-outline-danger d-flex align-items-center gap-1">
+                  <i-lucide name="trash-2" size="16"></i-lucide>
+                  Delete
+                </button>
+              </div>
+            </div>
+          }
+
+        </li>
+      }
+    </ol>
+
+  </div>
+}
+}

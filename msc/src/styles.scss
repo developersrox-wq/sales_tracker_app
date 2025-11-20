@@ -1,0 +1,35 @@
+@import url(https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&display=swap);
+
+:root {
+  --blue-primary: #1E3A8A;    
+  --blue-secondary: #2563EB;  
+  --blue-accent: #60A5FA;    
+  --blue-bg: #F1F5F9;         
+  --sky-blue: #0EA5E9;
+  --medium-blue: #0284C7;
+  --dark-blue: #0369A1;
+  --light-bg: #EFF6FF;
+  --bright-blue: #3B82F6;
+  --light-blue: #60A5FA;
+  --strong-blue: #2563EB;
+  --soft-blue: #93C5FD;
+  --dark-royal: #1E40AF;
+  --deep-blue: #1E3A8A;
+  --bright-highlight: #3B82F6;
+  --pale-bg: #E0F2FE;
+  --gradient-start: #3B82F6;
+  --gradient-end: #06B6D4;
+  --navbar-width: 200px;
+  --view-distance: 10px; 
+}
+
+* {
+  font-family: 'Poppins', sans-serif;    
+  margin: 0;
+  padding: 0;
+}
+
+.right-view {
+  margin-left: calc(var(--navbar-width) + var(--view-distance));
+  margin-right: var(--view-distance);
+}
